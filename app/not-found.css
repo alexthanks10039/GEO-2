@@ -1,0 +1,154 @@
+/*
+  404 page (debug list 43): the turning 3D model of Almaty in the middle, the message under it.
+  The intro hides the loading of the model: 404 stands over the map for --hold, then 404 and the curtain go down
+  together. Only transforms and opacity move, so the building of the model does not disturb them.
+*/
+.not-found{
+  --hold:2s;
+  --slide:1.3s;
+  --ease:cubic-bezier(.62,0,.18,1);
+  --code:clamp(72px,13vw,168px);
+  --scene:56.25cqw;
+  --zoom:1.9;
+  display:grid;
+  /* Never wider than the screen: on a phone the row of buttons is. */
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  gap:8px;
+  max-width:1280px;
+  margin:0 auto;
+  padding:24px 24px 88px;
+  text-align:center;
+  overflow:hidden;
+}
+.not-found-stage{position:relative;container-type:inline-size;width:min(1040px,100%);padding-bottom:calc(var(--code) * .9 + 12px)}
+.not-found-scene{position:relative;aspect-ratio:16 / 9}
+.not-found-scene canvas{display:block;width:100%!important;height:100%!important}
+/* The model appears when it is built; the page text does not wait for it. */
+.not-found-scene canvas{opacity:0;transform:scale(.97);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.not-found-scene.is-ready canvas{opacity:1;transform:none}
+/* The curtain: the colour of the page over the map, with a soft upper edge. */
+.not-found-curtain{position:absolute;inset:-1px;overflow:hidden;pointer-events:none}
+.not-found-curtain span{position:absolute;inset:-35% 0 0;background:linear-gradient(transparent,var(--bg) 25%);transform:translateY(100%)}
+/* Seen only when the model is later than the intro (slow phones). */
+.not-found-wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--muted);font-size:14px;transition:opacity .4s ease}
+.not-found-scene.is-ready .not-found-wait,.not-found-scene.is-failed .not-found-wait{opacity:0}
+/* Turning by hand: horizontal drag; vertical swipes keep scrolling the page. */
+.not-found-scene.is-ready{cursor:grab;touch-action:pan-y}
+.not-found-scene.is-over-pin{cursor:pointer}
+.not-found-scene.is-dragging{cursor:grabbing}
+/* Name of the place under the pointer (or of the focused button), over its pin. */
+.not-found-pin{
+  position:absolute;
+  left:0;
+  top:0;
+  padding:5px 10px;
+  border-radius:999px;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:12px;
+  font-weight:750;
+  line-height:1.2;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.not-found-pin[hidden]{display:none}
+/* Stops: fly the camera to a landmark — at the size of the whole city the modelled shapes are a few pixels. */
+.not-found-tour{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:6px;
+  padding:4px 8px;
+  visibility:hidden; /* its place is kept, so nothing jumps when the model is ready */
+  opacity:0;
+  transition:opacity .6s ease;
+}
+.not-found-tour.is-ready{visibility:visible;opacity:1}
+.not-found-tour button{
+  flex:none;
+  min-height:32px;
+  padding:6px 12px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:750;
+  line-height:1.2;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.not-found-tour button:hover{border-color:var(--ink)}
+.not-found-tour button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.not-found-credits{margin:6px 0 0;max-width:560px;color:var(--muted);font-size:12px;line-height:1.5;animation:not-found-rise .9s cubic-bezier(.2,.8,.2,1) calc(var(--hold) + 1.2s) both}
+.not-found-credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.not-found-copy{display:grid;justify-items:center;gap:14px;margin-top:4px;max-width:720px}
+/* As high as the stage: moved up by its own height it puts 404, which lies at its bottom, over the top of the map. */
+.not-found-fall{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.not-found-code{
+  margin:0;
+  font-size:var(--code);
+  line-height:.9;
+  font-weight:900;
+  letter-spacing:-.06em;
+  color:var(--ink);
+}
+.not-found h1{
+  margin:0;
+  font-size:clamp(28px,4.4vw,52px);
+  line-height:1.05;
+  letter-spacing:-.04em;
+  color:var(--ink);
+  animation:not-found-rise .9s cubic-bezier(.2,.8,.2,1) calc(var(--hold) + .75s) both;
+}
+.not-found-lead{
+  margin:0;
+  max-width:560px;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.55;
+  animation:not-found-rise .9s cubic-bezier(.2,.8,.2,1) calc(var(--hold) + .9s) both;
+}
+.not-found-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:6px;
+  animation:not-found-rise .9s cubic-bezier(.2,.8,.2,1) calc(var(--hold) + 1.05s) both;
+}
+.not-found .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+html[data-theme="dark"] .not-found .button-ghost{border-color:rgba(241,245,237,.22);background:rgba(18,24,18,.4);color:var(--ink)}
+
+@media(prefers-reduced-motion:no-preference){
+  .not-found-curtain span{animation:not-found-curtain var(--slide) var(--ease) var(--hold) both}
+  .not-found-fall{animation:not-found-fall var(--slide) var(--ease) var(--hold) both}
+  .not-found-code{animation:not-found-appear .5s ease-out both,not-found-code var(--slide) var(--ease) var(--hold) both}
+  .not-found-wait{animation:not-found-appear .6s ease calc(var(--hold) + var(--slide)) both}
+  .not-found-tour.is-ready{animation:not-found-appear .6s ease calc(var(--hold) + .95s) both}
+}
+@keyframes not-found-curtain{from{transform:none}to{transform:translateY(100%)}}
+@keyframes not-found-fall{from{transform:translateY(-100%)}to{transform:none}}
+/* From the middle of the map, enlarged, to its own place. */
+@keyframes not-found-code{from{transform:translateY(calc((var(--scene) + var(--code) * .9) / 2)) scale(var(--zoom))}to{transform:none}}
+@keyframes not-found-appear{from{opacity:0}}
+@keyframes not-found-rise{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:none}
+}
+@media(max-width:650px){
+  .not-found{--scene:83.333cqw;--zoom:2.3;padding:12px 16px 64px}
+  .not-found-scene{aspect-ratio:6 / 5}
+  /* One row to swipe through, to the edges of the screen. */
+  .not-found-tour{flex-wrap:nowrap;justify-content:flex-start;margin:0 -16px;padding:4px 16px;overflow-x:auto;scrollbar-width:none}
+  .not-found-tour::-webkit-scrollbar{display:none}
+  .not-found-tour button{min-height:36px}
+  .not-found-actions .button{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .not-found h1,.not-found-lead,.not-found-actions,.not-found-credits{animation:none}
+  .not-found-scene canvas{transition:none;transform:none}
+  .not-found-tour{transition:none}
+}

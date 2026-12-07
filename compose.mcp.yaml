@@ -1,0 +1,31 @@
+# Project MCP server (code search, project map, Puck guide) over HTTP, local machine only.
+#   docker compose -f compose.mcp.yaml up -d      -> http://127.0.0.1:8765/mcp
+#   docker compose -f compose.mcp.yaml down
+# No image build and no dependencies: the repository is mounted read-only into the official Node image.
+name: malaya-mcp
+
+services:
+  mcp:
+    image: node:24-alpine
+    container_name: malaya-geodesia-mcp
+    user: node
+    working_dir: /repo
+    command: ["node", "scripts/ai/mcp-server.mjs", "--http"]
+    environment:
+      MCP_HOST: 0.0.0.0 # inside the container; published on loopback only (see ports)
+      MCP_PORT: "8765"
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - .:/repo:ro
+    tmpfs:
+      - /repo/.ai/index:uid=1000,gid=1000 # the search index is rebuilt in memory
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8765/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

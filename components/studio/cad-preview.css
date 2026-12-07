@@ -1,0 +1,62 @@
+/* /studio/cad-preview (cad-preview.tsx): the scene on the left, every setting on the right; the site's header and footer are hidden. */
+body:has(.cadp){overflow:hidden}
+body:has(.cadp) .site-header,body:has(.cadp) .site-footer{display:none!important}
+body:has(.cadp) main{margin:0!important;max-width:none!important;padding:0!important}
+.cadp{display:grid;grid-template-rows:auto 1fr;height:100dvh;background:var(--bg);color:var(--ink);font-size:14px}
+.cadp-loading{margin:0;padding:24px;color:var(--muted)}
+.cadp-top{display:flex;align-items:center;gap:16px;min-height:48px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--paper)}
+.cadp-top strong{font-size:14px;font-weight:750}
+.cadp-back{color:inherit;font-weight:650;text-decoration:none}
+.cadp-back:hover{text-decoration:underline}
+.cadp-status{overflow:hidden;color:var(--muted);font-size:12px;white-space:nowrap;text-overflow:ellipsis}
+.cadp-body{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
+.cadp-stage{position:relative;min-width:0;min-height:0}
+.cadp-scene{position:absolute;inset:0}
+.cadp-scene .cad-scene-error{position:absolute;inset:auto 16px 50% 16px;margin:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);text-align:center}
+/* The tour of the 404 page: «Весь объект» and the places, at the bottom of the scene. */
+.cadp-tour{position:absolute;left:16px;right:16px;bottom:16px;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.cadp-tour button{min-height:32px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:750 12px/1.2 inherit;cursor:pointer}
+.cadp-tour button:hover{border-color:var(--ink)}
+.cadp-tour button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.cadp-tour button:focus-visible,.cadp-panel :focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
+/* The panel: neutral, the same in both themes of the site. */
+.cadp-panel{overflow:auto;border-left:1px solid #d8d8dc;background:#f6f6f7;color:#1d1d1f}
+.cadp-group{border-bottom:1px solid #e1e1e5}
+.cadp-group summary{padding:12px 16px;font-weight:700;cursor:pointer;list-style-position:inside}
+.cadp-group summary:hover{background:#ececef}
+.cadp-fields{display:grid;gap:10px;padding:4px 16px 16px}
+.cadp-row{display:grid;grid-template-columns:1fr 64px 22px;grid-template-areas:"label label label" "range number unit";align-items:center;gap:4px 8px}
+.cadp-row>span{grid-area:label;font-size:13px}
+.cadp-row>input[type="range"]{grid-area:range;width:100%;accent-color:#0a84ff}
+.cadp-row>input[type="number"]{grid-area:number}
+.cadp-row>small{grid-area:unit;color:#6e6e73;font-size:11px}
+.cadp-panel input[type="number"],.cadp-panel select,.cadp-select input,.cadp-json{box-sizing:border-box;min-height:30px;padding:0 8px;border:1px solid #c7c7cc;border-radius:6px;background:#fff;color:#1d1d1f;font:inherit;font-size:13px}
+.cadp-select,.cadp-curve{display:grid;gap:4px;font-size:13px}
+.cadp-select select,.cadp-select input{width:100%}
+.cadp-curve>div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.cadp-curve>div input{width:100%;min-width:0}
+.cadp-check{display:flex;align-items:center;gap:8px;font-size:13px}
+.cadp-check input{accent-color:#0a84ff}
+.cadp-buttons{display:flex;flex-wrap:wrap;gap:6px}
+.cadp-buttons button{min-height:30px;padding:0 12px;border:1px solid #c7c7cc;border-radius:6px;background:#fff;color:#1d1d1f;font:600 13px/1 inherit;cursor:pointer}
+.cadp-buttons button:hover:not(:disabled){border-color:#1d1d1f}
+.cadp-buttons button:disabled{opacity:.45;cursor:default}
+.cadp-facts{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:12px}
+.cadp-facts dt{color:#6e6e73}
+.cadp-facts dd{margin:0}
+.cadp-layer{display:grid;gap:6px;margin:0;padding:8px 10px;border:1px solid #e1e1e5;border-radius:8px}
+.cadp-layer legend{padding:0 4px;font-weight:650;font-size:13px}
+.cadp-layer legend small{color:#6e6e73;font-weight:400}
+.cadp-layer label{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.cadp-layer input[type="color"]{width:44px;height:26px;padding:1px;border:1px solid #c7c7cc;border-radius:5px;background:#fff}
+.cadp-json{width:100%;min-height:220px;padding:8px;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;resize:vertical}
+.cadp-problem{color:#b0321f;font-weight:600}
+.cadp-note{color:#6e6e73;font-size:12px}
+@media(max-width:900px){
+  .cadp{height:auto;min-height:100dvh}
+  body:has(.cadp){overflow:auto}
+  .cadp-body{grid-template-columns:1fr}
+  .cadp-stage{height:62vh}
+  .cadp-panel{border-left:0;border-top:1px solid #d8d8dc}
+  .cadp-status{display:none}
+}

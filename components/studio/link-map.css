@@ -1,0 +1,23 @@
+/* /studio/links: the link map. Built on the Studio operations look (telegram-studio.css, .ops-*). */
+.link-map-lead{margin:6px 0 0;color:#a7a7aa}
+.link-map-toc{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px;margin:0 -4px 20px;padding:8px 4px;background:#101013}
+.link-map-toc a{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid #3a3a3d;border-radius:999px;color:#e4e4e7;font:700 12px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;text-decoration:none}
+.link-map-toc a:hover{border-color:#7ab0ff;color:#7ab0ff}
+.link-map-toc b{padding:1px 6px;border-radius:999px;background:#29292c;color:#d6d6d9;font-size:11px}
+.link-map-section{margin-bottom:24px;scroll-margin-top:56px}
+.link-map-section h2{margin:0 0 6px;font-size:20px}
+.link-map-note{margin:0 0 10px;color:#a7a7aa;font-size:13px}
+.link-map-section ul{display:grid;margin:0;padding:0;border:1px solid #2d2d30;border-radius:14px;overflow:hidden;list-style:none}
+.link-map-section li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) 110px;align-items:center;gap:6px 14px;padding:10px 14px;border-top:1px solid #252528}
+.link-map-section li:first-child{border-top:0}
+.link-map-section li>a{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,1.4fr);gap:4px 14px;align-items:baseline;min-width:0;color:#e8e8eb;text-decoration:none}
+.link-map-section li>a:hover span{color:#7ab0ff;text-decoration:underline;text-underline-offset:3px}
+.link-map-section code{overflow-wrap:anywhere;color:#7ab0ff;font:600 12px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+.link-map-section small{grid-column:2;color:#a7a7aa;font-size:12px}
+.link-map-section .link-map-edit{grid-column:3;justify-self:end;color:#b6ea7a;font:700 12px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;text-underline-offset:3px}
+@media(max-width:700px){
+  .link-map-section li{grid-template-columns:1fr auto}
+  .link-map-section small{grid-column:1}
+  .link-map-section .link-map-edit{grid-column:2}
+  .link-map-section li>a{grid-template-columns:1fr;grid-column:1/-1}
+}

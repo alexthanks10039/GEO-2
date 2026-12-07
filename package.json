@@ -1,0 +1,65 @@
+{
+  "name": "malaya-geodeziya",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 16",
+    "test": "vitest run --project unit",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm run test:unit && npm run build",
+    "check:full": "npm run check && npm run test:integration && npm run test:e2e",
+    "ai:index": "node scripts/ai/build-index.mjs",
+    "ai:search": "node scripts/ai/search.mjs",
+    "ai:context": "node scripts/ai/context.mjs",
+    "live": "node scripts/live-preview.mjs",
+    "local": "node scripts/local-up.mjs",
+    "model:almaty": "tsx scripts/build-almaty-model.ts",
+    "model:cad": "tsx scripts/build-cad-model.ts",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "db:migrate:status": "node scripts/db-migrate-status.mjs",
+    "db:seed": "tsx scripts/seed.ts",
+    "codespace": "bash scripts/codespace-preview.sh",
+    "prebuild": "node scripts/db-migrate-if-configured.mjs",
+    "telegram:dev": "node --env-file=.env.local scripts/telegram-dev-poll.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@puckeditor/core": "0.23.0",
+    "@vercel/blob": "^2.4.0",
+    "lucide-react": "^0.468.0",
+    "next": "^16.3.6",
+    "pg": "^8.16.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.185.4",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.0"
+  },
+  "allowScripts": [
+    "esbuild@0.28.2"
+  ],
+  "overrides": {
+    "happy-dom": "^21.0.4",
+    "zod": "^4.6.6"
+  }
+}

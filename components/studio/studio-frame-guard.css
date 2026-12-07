@@ -1,0 +1,6 @@
+/* Studio opened inside a frame (studio-frame-guard.tsx, debug list 28): a short note and the way out. */
+.studio-frame-guard{display:grid;gap:10px;place-content:center;justify-items:center;min-height:100vh;padding:24px;background:#0f0f11;color:#e6e6e8;font:500 14px/1.45 system-ui,sans-serif;text-align:center}
+.studio-frame-guard strong{font-size:16px}
+.studio-frame-guard p{margin:0;color:#a5a5aa}
+.studio-frame-guard a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:9px;background:#0a84ff;color:#fff;font-weight:700;text-decoration:none}
+.studio-frame-guard a:focus-visible{outline:2px solid #fff;outline-offset:3px}

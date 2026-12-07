@@ -1,0 +1,22 @@
+.studio-login{min-height:100dvh;display:grid;place-items:center;padding:24px;background:#121215;color:#ececef}
+.studio-login-card{width:min(420px,100%);padding:28px;border:1px solid #333336;border-radius:14px;background:#0e0e11;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.studio-login-kicker{display:block;margin-bottom:10px;color:#7ab0ff;font:900 11px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em}
+.studio-login-card h1{margin:0 0 8px;font-size:28px}
+.studio-login-card p{margin:0 0 22px;color:#aaaaad;font-size:14px;line-height:1.55}
+.studio-login-card form{display:grid;gap:14px}
+.studio-login-card label{display:grid;gap:7px}
+.studio-login-card label span{color:#aaaaad;font:800 12px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+.studio-login-card input{height:42px;padding:0 12px;border:1px solid #3a3a3d;border-radius:8px;background:#161619;color:#ececef;font-size:16px;outline:none}
+.studio-login-card input:focus{border-color:#7ab0ff;box-shadow:0 0 0 3px rgba(122,176,255,.08)}
+.studio-login-card button{height:42px;border:0;border-radius:8px;background:#7ab0ff;color:#121215;font:900 13px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;cursor:pointer}
+.studio-login-card button:focus-visible{outline:2px solid #ececef;outline-offset:2px}
+.studio-login-card button:disabled{cursor:not-allowed;opacity:.45}
+.studio-login-error{margin-top:12px;padding:10px 12px;border:1px solid #6a3e36;border-radius:8px;background:#241512;color:#ffb6a8;font-size:13px}
+
+.studio-logout{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 9px;border:1px solid #353538;border-radius:7px;background:#141417;color:#8c8c8f;font:800 7px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;cursor:pointer}
+.studio-logout:hover{color:#7ab0ff;border-color:#636366}
+.studio-logout:disabled{opacity:.5;cursor:wait}
+/* Password switched off in development (debug list 29): a note, not a button. */
+.studio-logout.is-off{border-style:dashed;cursor:help}
+
+.studio-preview-page{min-height:100dvh;background:#f5f5f8;color:#1a1a1d}.studio-preview-head{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #dbdbde;background:rgba(244,245,242,.94);backdrop-filter:blur(10px)}.studio-preview-head>div{display:grid;gap:3px}.studio-preview-head span{font:800 8px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;color:#6c6c6f;letter-spacing:.08em}.studio-preview-head strong{font:900 11px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace}.studio-preview-head nav{display:flex;gap:8px}.studio-preview-head nav a{padding:7px 9px;border:1px solid #d0d0d3;border-radius:6px;color:#464649;text-decoration:none;font:800 8px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;background:#fff}.studio-preview-head nav a:hover{border-color:#808083}.studio-preview-canvas{min-height:calc(100dvh - 58px);background:#fff}.studio-preview-canvas>div{min-height:calc(100dvh - 58px)}

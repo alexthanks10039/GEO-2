@@ -1,0 +1,79 @@
+name: Visual preview
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "public/**"
+      - "package.json"
+      - "next.config.ts"
+      - ".github/workflows/visual-preview.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  visual-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js
+        run: npm run build
+
+      - name: Start preview server
+        run: |
+          nohup npm run start -- --hostname 127.0.0.1 > /tmp/next.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:3000/ > /dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:3000/ > /dev/null
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Capture screenshots (light + dark)
+        run: |
+          npx playwright screenshot --full-page --viewport-size="1440,1100" --wait-for-timeout=3500 http://127.0.0.1:3000/ visual-home-desktop.png
+          npx playwright screenshot --full-page --viewport-size="390,844" --wait-for-timeout=3500 http://127.0.0.1:3000/ visual-home-mobile.png
+          npx playwright screenshot --full-page --viewport-size="1440,1100" --wait-for-timeout=2500 "http://127.0.0.1:3000/studio/login" visual-studio-desktop.png
+          npx playwright screenshot --full-page --viewport-size="390,844" --wait-for-timeout=2500 "http://127.0.0.1:3000/studio/login" visual-studio-mobile.png
+          npx playwright screenshot --full-page --viewport-size="1440,1100" --wait-for-timeout=2000 "http://127.0.0.1:3000/?dev=1" visual-dev-desktop.png
+          npx playwright screenshot --full-page --viewport-size="390,844" --wait-for-timeout=2000 "http://127.0.0.1:3000/?dev=1" visual-dev-mobile.png
+          npx playwright screenshot --full-page --viewport-size="1440,1100" --wait-for-timeout=2000 "http://127.0.0.1:3000/calculator?dev=1" visual-calculator-dev.png
+          npx playwright screenshot --color-scheme=dark --full-page --viewport-size="1440,1100" --wait-for-timeout=3500 http://127.0.0.1:3000/ visual-home-desktop-dark.png
+          npx playwright screenshot --color-scheme=dark --full-page --viewport-size="390,844" --wait-for-timeout=2500 http://127.0.0.1:3000/cases/topoplan visual-case-mobile-dark.png
+
+      - name: Upload visual preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: malaya-geodesia-visual-preview
+          path: |
+            visual-home-desktop.png
+            visual-home-mobile.png
+            visual-studio-desktop.png
+            visual-studio-mobile.png
+            visual-dev-desktop.png
+            visual-dev-mobile.png
+            visual-calculator-dev.png
+            visual-home-desktop-dark.png
+            visual-case-mobile-dark.png
+            /tmp/next.log
+          retention-days: 2

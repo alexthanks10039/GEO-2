@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules
+.next
+.cache
+.lighthouseci
+test-results
+tsconfig.tsbuildinfo

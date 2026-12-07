@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "malaya-project": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "scripts/ai/mcp-server.mjs",
+        "--auto"
+      ]
+    }
+  }
+}

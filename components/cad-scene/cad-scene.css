@@ -1,0 +1,16 @@
+/* The scene animator's host (components/cad-scene/animator.ts): the canvas, the name over a pin or a part, the curtain. */
+.cad-scene{position:relative;overflow:hidden;cursor:default}
+.cad-scene.is-ready{cursor:grab}
+.cad-scene.is-over-pin{cursor:pointer}
+.cad-scene.is-dragging{cursor:grabbing}
+.cad-scene>canvas{display:block;width:100%!important;height:100%!important}
+.cad-scene-label{position:absolute;left:0;top:0;z-index:3;padding:5px 10px;border-radius:999px;background:var(--ink,#10130f);color:var(--paper,#f9faf4);font-size:12px;font-weight:750;line-height:1.2;white-space:nowrap;pointer-events:none}
+.cad-scene-label[hidden]{display:none}
+/* The curtain of the 404 page: the page colour over the scene with a soft upper edge; the title rides on it. */
+.cad-scene-curtain{position:absolute;inset:-1px;z-index:4;overflow:hidden;pointer-events:none}
+.cad-scene-curtain[hidden]{display:none}
+.cad-scene-curtain>div{position:absolute;inset:-35% 0 0;background:linear-gradient(transparent,var(--bg,#eceee7) 25%)}
+.cad-scene-curtain strong{position:absolute;left:6%;right:6%;top:63%;transform:translateY(-50%);color:var(--ink,#10130f);font-size:clamp(28px,6cqw,84px);font-weight:900;line-height:.95;letter-spacing:-.04em;text-align:center}
+.cad-scene-curtain{container-type:inline-size}
+/* The same curtain while the model loads (cad-scene-view.tsx); with reduced motion there is no curtain at all. */
+@media (prefers-reduced-motion: reduce){.cad-scene-curtain.is-waiting{display:none}}

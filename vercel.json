@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/telegram-retry",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+import{ContentStudioEditor}from"@/components/studio/content-studio";import{redirect}from"next/navigation";import{isAdminAuthenticated}from"@/lib/admin-auth";import{LISTED_CONTENT_TYPES,type ContentType}from"@/lib/cms-types";
+export const metadata={title:"Malaya Studio — CMS",description:"CRUD, файловое пространство, публикации и лог изменений."};
+type Props={searchParams:Promise<{type?:string;id?:string}>};
+export default async function StudioContentPage({searchParams}:Props){if(!(await isAdminAuthenticated()))redirect("/studio/login");const{type,id}=await searchParams;return <ContentStudioEditor initialType={type&&(LISTED_CONTENT_TYPES as readonly string[]).includes(type)?type as ContentType:undefined} initialId={id}/>}

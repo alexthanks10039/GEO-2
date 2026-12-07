@@ -1,0 +1,558 @@
+.puck-studio-page{
+  min-height:calc(100dvh - 150px);
+  background:#131316;
+  color:#f0f0f3;
+}
+.puck-studio-shell{
+  display:grid;
+  grid-template-rows:54px minmax(0,1fr);
+  min-height:calc(100dvh - 150px);
+}
+.puck-studio-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:0 16px;
+  border-top:1px solid #28282b;
+  border-bottom:1px solid #2d2d30;
+  background:#0f0f12;
+}
+.puck-studio-brand{
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  min-width:0;
+}
+.puck-studio-brand>span{
+  color:#7ab0ff;
+  font:900 11px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+  letter-spacing:.08em;
+}
+.puck-studio-brand>strong{
+  color:#e1e1e4;
+  font:800 10px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+.puck-studio-brand>small{
+  color:#646467;
+  font:7px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+.puck-studio-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.puck-studio-status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:#868689;
+  font:800 7px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+.puck-studio-status i{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#7ab0ff;
+  box-shadow:0 0 8px rgba(122,176,255,.5);
+}
+.puck-studio-reset,
+.puck-studio-back{
+  display:inline-flex;
+  align-items:center;
+  min-height:30px;
+  padding:0 9px;
+  border:1px solid #353538;
+  border-radius:7px;
+  background:#141417;
+  color:#8c8c8f;
+  text-decoration:none;
+  font:800 7px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+.puck-studio-reset:hover,
+.puck-studio-back:hover{
+  border-color:#636366;
+  color:#7ab0ff;
+}
+.puck-studio-editor{
+  min-height:calc(100dvh - 204px);
+  overflow:hidden;
+  background:#18181b;
+}
+.puck-studio-editor .Puck{
+  min-height:100%;
+}
+.puck-studio-editor{
+  /* Editor chrome: neutral, no green (debug list 19). Panels stay light, interactive = graphite, selection = iOS blue. */
+  --puck-color-interactive:#1d1d1f;
+  --puck-color-interactive-hover:#000;
+  --puck-color-interactive-active:#3a3a3c;
+  --puck-color-interactive-subtle:rgba(0,0,0,.07);
+  --puck-color-interactive-soft:rgba(0,0,0,.05);
+  --puck-color-interactive-soft-hover:rgba(0,0,0,.035);
+  --puck-color-interactive-inverse-hover:#9cc4ff;
+  --puck-color-interactive-inverse-active:#7ab0ff;
+  --puck-color-focus-ring:rgba(10,132,255,.5);
+  --puck-color-selection-bg:rgba(10,132,255,.08);
+  --puck-color-selection-border:#0a84ff;
+  --puck-slot-color-bg:rgba(10,132,255,.05);
+  --puck-slot-color-border:#0a84ff;
+  --puck-color-text-secondary:#3a3a3c;
+  --puck-color-text-muted:#555558;
+  --puck-pluginbar-color-text:#3a3a3c;
+  --puck-pluginbar-color-text-selected:#1d1d1f;
+  --puck-radius-m:7px;
+  --puck-radius-s:5px;
+}
+.puck-heading-block{
+  max-width:900px;
+  margin:0 auto;
+  padding:42px 24px 12px;
+}
+.puck-heading-block h2{
+  margin:0;
+}
+.puck-text-block{
+  max-width:900px;
+  margin:0 auto;
+  padding:10px 24px;
+}
+.puck-section-slot{
+  width:min(1200px,100%);
+  margin:0 auto;
+}
+.puck-geo-index-wrap{
+  display:grid;
+  gap:18px;
+}
+.puck-geo-index-copy{
+  display:grid;
+  gap:7px;
+  max-width:900px;
+}
+.puck-geo-index-copy h2,
+.puck-geo-index-copy p{
+  margin:0;
+}
+.puck-geo-index-wrap>.geo-index{
+  margin-top:4px;
+}
+.puck-cta{
+  align-items:center;
+}
+.puck-studio-loading{
+  min-height:calc(100dvh - 150px);
+  display:grid;
+  place-items:center;
+  align-content:center;
+  gap:8px;
+  background:#131316;
+  color:#6e6e71;
+  text-align:center;
+  font-size:9px;
+}
+.puck-studio-loading strong{
+  color:#7ab0ff;
+  font:900 12px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+}
+.puck-studio-loader-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#7ab0ff;
+  animation:puckPulse 1s ease-in-out infinite;
+}
+@keyframes puckPulse{
+  0%,100%{opacity:.35;transform:scale(.8)}
+  50%{opacity:1;transform:scale(1)}
+}
+@media(max-width:760px){
+  .puck-studio-shell{grid-template-rows:auto minmax(0,1fr)}
+  .puck-studio-toolbar{
+    align-items:flex-start;
+    padding:10px;
+    min-height:84px;
+    flex-direction:column;
+  }
+  .puck-studio-actions{
+    width:100%;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    row-gap:6px;
+  }
+  .puck-studio-brand{
+    width:100%;
+    flex-wrap:wrap;
+    gap:5px 8px;
+  }
+  .puck-studio-editor{
+    min-height:0;
+    height:calc(100dvh - 254px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .puck-studio-loader-dot{animation:none}
+}
+
+.puck-status-local-conflict{color:#f0d08a}
+.puck-status-local-conflict i{background:#f0d08a;box-shadow:0 0 8px rgba(240,208,138,.5)}
+.puck-studio-reset:focus-visible,.puck-studio-back:focus-visible,.studio-logout:focus-visible{outline:2px solid #7ab0ff;outline-offset:2px}
+@media(max-width:520px){
+  .puck-studio-actions{justify-content:stretch}
+  .puck-studio-actions>*{min-width:0}
+  .puck-studio-status{margin-right:auto}
+  .puck-studio-reset,.puck-studio-back,.studio-logout{padding-inline:7px}
+}
+
+.puck-studio-tool{height:30px;padding:0 9px;border:1px solid #353538;border-radius:7px;background:#141417;color:#a3a3a6;font:800 7px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;cursor:pointer}
+.puck-studio-tool:hover{border-color:#616164;color:#7ab0ff}
+.puck-studio-tool:disabled{opacity:.4;cursor:not-allowed}
+.puck-studio-modal-backdrop{position:fixed;inset:0;z-index:1000;display:flex;align-items:stretch;justify-content:flex-end;padding:18px;background:rgba(0,0,0,.62);backdrop-filter:blur(5px)}
+.puck-studio-history{width:min(430px,100%);overflow:hidden;border:1px solid #353538;border-radius:12px;background:#0f0f12;color:#e1e1e4;box-shadow:0 24px 100px rgba(0,0,0,.5)}
+.puck-studio-history-head,.puck-studio-preview header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #2a2a2d}
+.puck-studio-history-head div,.puck-studio-preview header div{display:grid;gap:4px}.puck-studio-history-head strong,.puck-studio-preview header strong{font-size:12px}.puck-studio-history-head small,.puck-studio-preview header small{font-size:8px;color:#7c7c7f}
+.puck-studio-history-head button,.puck-studio-preview header button{border:0;background:none;color:#919194;font-size:22px;cursor:pointer}
+.puck-studio-history-list{max-height:calc(100dvh - 100px);overflow:auto;padding:8px}
+.puck-studio-history-item{display:grid;grid-template-columns:1fr auto;gap:5px 10px;padding:12px;border-bottom:1px solid #252528}
+.puck-studio-history-item>div{display:flex;gap:8px;align-items:center}.puck-studio-history-item strong{font:900 11px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace}.puck-studio-history-item span,.puck-studio-history-item small{color:#808083;font-size:8px}
+.puck-studio-history-item button{grid-column:1/-1;width:max-content;padding:6px 8px;border:1px solid #3c3c3f;border-radius:6px;background:#19191c;color:#b2b2b5;font:800 7px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;cursor:pointer}
+.puck-studio-history-item button:hover{color:#7ab0ff;border-color:#727275}.puck-studio-history-item button:disabled{opacity:.4;cursor:not-allowed}
+.puck-studio-empty{padding:28px 16px;color:#838386;font-size:10px;line-height:1.5}
+.puck-studio-preview{width:min(1280px,100%);height:calc(100dvh - 36px);overflow:hidden;border:1px solid #353538;border-radius:12px;background:#fff;box-shadow:0 24px 100px rgba(0,0,0,.5)}
+.puck-studio-preview header{background:#0f0f12;color:#e1e1e4}.puck-studio-preview-frame{height:calc(100% - 58px);overflow:auto;background:#fff}
+@media(max-width:760px){.puck-studio-modal-backdrop{padding:8px}.puck-studio-history,.puck-studio-preview{width:100%;height:calc(100dvh - 16px)}}
+
+.puck-history-panel{position:absolute;z-index:30;top:0;right:0;width:330px;max-width:calc(100vw - 24px);height:100%;overflow:auto;background:#101013;border-left:1px solid #2f2f32;color:#e2e2e5;box-shadow:-18px 0 50px rgba(0,0,0,.25)}.puck-history-head{position:sticky;top:0;display:flex;justify-content:space-between;padding:14px;border-bottom:1px solid #2b2b2e;background:#101013}.puck-history-head strong{font:900 10px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace}.puck-history-head span{color:#7ab0ff;font:900 9px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace}.puck-history-row{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid #212124}.puck-history-row.current{background:#19191c}.puck-history-row>div{display:grid;gap:3px;min-width:0}.puck-history-row b{color:#7ab0ff;font:900 9px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace}.puck-history-row span{text-transform:uppercase;color:#87878a;font:800 8px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace}.puck-history-row small{color:#6e6e71;font-size:8px}.puck-history-row button{align-self:center;border:1px solid #3a3a3d;border-radius:6px;background:#161619;color:#bebec1;padding:6px 7px;font:800 7px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;cursor:pointer}.puck-history-row button:hover{border-color:#7ab0ff;color:#7ab0ff}
+.puck-studio-editor{position:relative}
+
+/* ---- Puck Studio v2 (2026-11-17): readable sizes, states, banners, dialogs, custom fields ---- */
+.puck-studio-shell{display:flex;flex-direction:column}
+.puck-studio-editor{flex:1 1 auto}
+.puck-studio-toolbar{min-height:54px;flex-wrap:wrap;padding-block:8px}
+.puck-studio-brand{align-items:center}
+.puck-studio-brand>span{font-size:12px}
+.puck-studio-brand>strong{font-size:13px}
+.puck-studio-brand>small{color:#97979a;font-size:11px}
+.puck-studio-actions{flex-wrap:wrap;justify-content:flex-end}
+.puck-studio-tool,.puck-studio-back,.puck-studio-reset,.studio-logout{font-size:11px;min-height:32px;height:auto}
+.puck-studio-tool:focus-visible{outline:2px solid #7ab0ff;outline-offset:2px}
+.puck-studio-status{font-size:11px;color:#bbbbbe;padding:0 4px}
+.puck-studio-status small{margin-left:4px;color:#87878a;font-weight:600}
+.puck-status-dirty i,.puck-status-saving i{background:#f0d08a;box-shadow:0 0 8px rgba(240,208,138,.5)}
+.puck-status-saving i{animation:puck-pulse 1s ease-in-out infinite}
+.puck-status-local{color:#b8c5ff}.puck-status-local i{background:#b8c5ff;box-shadow:none}
+.puck-status-conflict,.puck-status-error,.puck-status-loadError{color:#ffb6a8}.puck-status-conflict i,.puck-status-error i,.puck-status-loadError i{background:#ff8a73;box-shadow:0 0 8px rgba(255,138,115,.5)}
+@keyframes puck-pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.puck-status-saving i{animation:none}}
+.puck-studio-banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #2f2f32;font-size:13px;line-height:1.45}
+.puck-studio-banner span{flex:1 1 320px}
+.puck-studio-banner button{min-height:32px;padding:0 12px;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;font:800 11px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;cursor:pointer}
+.puck-studio-banner button:disabled{opacity:.5;cursor:wait}
+.puck-banner-info{background:#141a24;color:#cdd6ff}
+.puck-banner-warn{background:#2a2112;color:#f6dca3}
+.puck-studio-modal-backdrop:has(.puck-studio-issues){align-items:center;justify-content:center}
+.puck-studio-issues{width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:22px;border:1px solid #353538;border-radius:14px;background:#0f0f12;color:#e8e8eb;box-shadow:0 24px 100px rgba(0,0,0,.5)}
+.puck-studio-issues h2{margin:0 0 14px;font-size:20px}
+.puck-studio-issues ul{display:grid;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.puck-studio-issues li{display:grid;gap:3px;padding:10px 12px;border-radius:8px;border:1px solid #313134;font-size:13px}
+.puck-studio-issues li b{font:800 11px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+.puck-issue-error{background:#241512;border-color:#6a3e36!important}.puck-issue-error b{color:#ffb6a8}
+.puck-issue-warning{background:#211d10;border-color:#5f5231!important}.puck-issue-warning b{color:#f0d08a}
+.puck-studio-issues-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.puck-studio-issues-actions button{min-height:36px;padding:0 14px;border:1px solid #424245;border-radius:8px;background:#19191c;color:#e1e1e4;font:800 12px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;cursor:pointer}
+.puck-studio-issues-actions button.primary{background:#7ab0ff;border-color:#7ab0ff;color:#121215}
+.puck-studio-history-head small,.puck-studio-history-item span,.puck-studio-history-item small{font-size:11px}
+.puck-studio-history-item strong{font-size:13px}.puck-studio-history-item button{font-size:11px}
+.puck-studio-preview header small{font-size:11px}
+/* custom fields (rendered inside Puck's light field panel) */
+.puck-field-link,.puck-field-media{display:grid;gap:6px;font-size:14px}
+.puck-field-link label,.puck-field-media label{font-weight:600;font-size:14px}
+.puck-field-link input,.puck-field-media input{width:100%;min-height:36px;padding:0 10px;border:1px solid #cacacd;border-radius:6px;font:inherit;background:#fff;color:#121215}
+.puck-field-link input[aria-invalid]{border-color:#c0392b}
+.puck-field-link small[role="alert"],.puck-field-media small[role="alert"]{color:#b0321f;font-size:12px}
+.puck-field-media button{justify-self:start;min-height:32px;padding:0 10px;border:1px solid #cacacd;border-radius:6px;background:#f4f4f7;cursor:pointer;font:inherit;font-size:13px}
+.puck-field-media-preview{width:100%;height:auto;max-height:140px;object-fit:cover;border-radius:6px;border:1px solid #dadadd}
+.puck-field-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;max-height:240px;overflow:auto}
+.puck-field-media-grid button{padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:none}
+.puck-field-media-grid button:hover,.puck-field-media-grid button:focus-visible{border-color:#121215}
+.puck-field-media-grid img{display:block;width:100%;height:64px;object-fit:cover}
+/* blocks */
+.puck-image-block{margin-block:0}
+.puck-image-block img{display:block;border-radius:22px}
+.puck-image-block figcaption{margin-top:10px;color:var(--muted);font-size:14px}
+.puck-image-empty{display:grid;place-items:center;min-height:220px;border:1px dashed var(--line);border-radius:22px;color:var(--muted);font-size:14px}
+/* Full-screen editor: hide public site chrome like the native Studio does. */
+body:has(.puck-studio-page){overflow:hidden}
+body:has(.puck-studio-page) .site-header,body:has(.puck-studio-page) .site-footer{display:none!important}
+body:has(.puck-studio-page) main{margin:0!important;max-width:none!important;padding:0!important}
+.puck-studio-page{height:100dvh;min-height:0}
+.puck-studio-shell{height:100%;min-height:0}
+.puck-studio-editor{flex:1 1 auto;min-height:0!important;height:auto!important}
+
+/* ---- Puck chrome 2026-12-02 (debug list 1, 18, 19, 33) ---- */
+/* The page shell is dark; Puck's panels are light. Without this the shell's light text colour is inherited by
+   panel text that has no colour of its own (grey on white in «Структура»). */
+.puck-studio-editor{color:#1d1d1f}
+/* «Блоки» / «Структура» / «Настройки»: matte glass buttons (iOS 26). Puck 0.23 hashes its class names, so the
+   stable part of the name is matched. Recheck after a Puck update (docs/PUCK.md §14.13). */
+.puck-studio-editor [class*="_Nav-list_"]{gap:10px;padding-inline:8px}
+.puck-studio-editor [class*="_NavItem-link_"]{
+  border:1px solid rgba(0,0,0,.08)!important;border-radius:14px!important;padding:8px 6px;
+  background:rgba(255,255,255,.62);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+  color:#3a3a3c;font-size:11px;font-weight:600;
+  transition:background-color .15s ease,box-shadow .15s ease,color .15s ease;
+}
+.puck-studio-editor [class*="_NavItem-link_"]:hover{background:rgba(255,255,255,.85);color:#1d1d1f}
+.puck-studio-editor [class*="_NavItem--active_"]>[class*="_NavItem-link_"]{
+  background:rgba(29,29,31,.08);color:#1d1d1f;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.08),0 1px 0 rgba(255,255,255,.7);
+}
+.puck-studio-editor [class*="_NavItem-link_"]:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
+/* Outline / layer tree: readable dark text on the white panel. */
+.puck-studio-editor [class*="_Layer-name_"],.puck-studio-editor [class*="_Layer-clickable_"]{color:#1d1d1f}
+/* Drag handle in the block action bar (canvas-controls.tsx). */
+.puck-drag-handle{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:2px;padding:0;border:0;border-radius:6px;
+  background:transparent;color:inherit;cursor:grab;touch-action:none}
+.puck-drag-handle:hover{background:rgba(255,255,255,.14)}
+.puck-drag-handle:active{cursor:grabbing}
+.puck-drag-handle:focus-visible{outline:2px solid #0a84ff;outline-offset:1px}
+@media(prefers-reduced-motion:reduce){.puck-studio-editor [class*="_NavItem-link_"]{transition:none}}
+
+/* ---- Adaptive block layout (debug list 17; components/studio/puck/layout.tsx) ----
+   The wrapper only exists when an editor changed something; it restyles its block (the direct child). */
+.puck-layout{--pl-s:16px;--pl-m:40px;--pl-l:72px;--pl-xl:120px}
+.puck-layout[data-bg]>*{background:transparent!important;border-radius:0}
+.puck-layout[data-bg]>.section-dark:before{display:none}
+/* A chosen background is the same in both site themes: the wrapper pins the theme tokens for everything inside,
+   so «Светлый» stays light (with dark text) even when the visitor uses the dark theme. */
+.puck-layout:is([data-bg="paper"],[data-bg="muted"],[data-bg="soft"]){--bg:#eceee7;--paper:#f9faf4;--ink:#10130f;--muted:#5b6359;--line:#d0d4c8;color:var(--ink)}
+.puck-layout[data-bg="dark"]{--bg:#0b0f0c;--paper:#121812;--ink:#f1f5ed;--muted:#9aa59a;--line:#2c352d;color:var(--ink)}
+.puck-layout[data-bg="paper"]{background:#f9faf4}
+.puck-layout[data-bg="muted"]{background:#eceee7}
+.puck-layout[data-bg="soft"]{background:#efffbc}
+.puck-layout[data-bg="dark"]{background:#0c100d}
+.puck-layout[data-bg] .section-heading h2,.puck-layout[data-bg]>.puck-heading-block h2{color:var(--ink)}
+.puck-layout[data-bg="dark"] .section-heading .eyebrow{color:var(--acid)}
+/* A dark-designed section on a light background: only its heading turns dark; its cards keep their own colours. */
+.puck-layout:is([data-bg="paper"],[data-bg="muted"],[data-bg="soft"])>.section-dark>.section-heading{color:var(--ink)}
+.puck-layout:is([data-bg="paper"],[data-bg="muted"],[data-bg="soft"]) .section-heading .eyebrow{color:var(--muted)}
+.puck-layout[data-w="narrow"]>*{max-width:880px;margin-inline:auto}
+.puck-layout[data-w="full"]>*{max-width:none}
+.puck-layout[data-pt-d="0"]>*{padding-top:0}.puck-layout[data-pb-d="0"]>*{padding-bottom:0}
+.puck-layout[data-pt-d="s"]>*{padding-top:var(--pl-s)}.puck-layout[data-pb-d="s"]>*{padding-bottom:var(--pl-s)}
+.puck-layout[data-pt-d="m"]>*{padding-top:var(--pl-m)}.puck-layout[data-pb-d="m"]>*{padding-bottom:var(--pl-m)}
+.puck-layout[data-pt-d="l"]>*{padding-top:var(--pl-l)}.puck-layout[data-pb-d="l"]>*{padding-bottom:var(--pl-l)}
+.puck-layout[data-pt-d="xl"]>*{padding-top:var(--pl-xl)}.puck-layout[data-pb-d="xl"]>*{padding-bottom:var(--pl-xl)}
+.puck-layout[data-align-d="left"]>*{text-align:left}
+.puck-layout[data-align-d="center"]>*{text-align:center}
+.puck-layout[data-align-d="center"] .section-heading{flex-direction:column;align-items:center}
+.puck-layout[data-align-d="center"] :is(.section-heading h2,.section-heading p,.puck-heading-block h2){margin-inline:auto}
+.puck-layout[data-h-d="s"] h2{font-size:clamp(26px,3vw,36px)}
+.puck-layout[data-h-d="l"] h2{font-size:clamp(44px,6vw,84px)}
+@media(min-width:761px){.puck-layout[data-hide="desktop"]{display:none}}
+@media(max-width:760px){
+  .puck-layout[data-hide="mobile"]{display:none}
+  .puck-layout[data-pt-m="0"]>*{padding-top:0}.puck-layout[data-pb-m="0"]>*{padding-bottom:0}
+  .puck-layout[data-pt-m="s"]>*{padding-top:var(--pl-s)}.puck-layout[data-pb-m="s"]>*{padding-bottom:var(--pl-s)}
+  .puck-layout[data-pt-m="m"]>*{padding-top:var(--pl-m)}.puck-layout[data-pb-m="m"]>*{padding-bottom:var(--pl-m)}
+  .puck-layout[data-pt-m="l"]>*{padding-top:var(--pl-l)}.puck-layout[data-pb-m="l"]>*{padding-bottom:var(--pl-l)}
+  .puck-layout[data-pt-m="xl"]>*{padding-top:var(--pl-xl)}.puck-layout[data-pb-m="xl"]>*{padding-bottom:var(--pl-xl)}
+  .puck-layout[data-align-m="left"]>*{text-align:left}
+  .puck-layout[data-align-m="left"] .section-heading{align-items:flex-start}
+  .puck-layout[data-align-m="center"]>*{text-align:center}
+  .puck-layout[data-align-m="center"] .section-heading{align-items:center}
+  .puck-layout[data-h-m="s"] h2{font-size:26px}
+  .puck-layout[data-h-m="l"] h2{font-size:44px}
+}
+/* Editor canvas: a block hidden on this screen stays visible, faded, so it can still be selected. */
+.puck-layout[data-editing][data-hide]{display:block!important;opacity:.35;outline:2px dashed rgba(10,132,255,.6);outline-offset:-2px}
+/* File drop-in on the canvas (canvas-drop.tsx). Rendered inside the canvas iframe. */
+.puck-drop-hint{position:fixed;inset:8px;z-index:2147483000;display:grid;place-items:center;padding:24px;border:3px dashed #0a84ff;border-radius:16px;background:rgba(10,132,255,.08);color:#0a3a75;font:600 18px/1.4 ui-sans-serif,system-ui,sans-serif;text-align:center;pointer-events:none}
+.puck-drop-status{position:fixed;left:50%;bottom:16px;z-index:2147483001;transform:translateX(-50%);max-width:min(560px,calc(100% - 32px));padding:10px 14px;border-radius:12px;background:#1d1d1f;color:#fff;font:500 14px/1.4 ui-sans-serif,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.puck-drop-status.error{background:#5c1d14}
+.puck-drop-status{display:flex;align-items:center;gap:12px}
+.puck-drop-status button{flex:0 0 auto;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.puck-drop-status button:focus-visible{outline:2px solid #fff}
+.puck-field-media-upload{position:relative;display:block;padding:12px;border:1px dashed #b7b7bd;border-radius:8px;background:#fafafa;color:#3a3a3c;font-size:13px;text-align:center;cursor:pointer}
+.puck-field-media-upload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.puck-field-media-upload:focus-within{outline:2px solid #0a84ff;outline-offset:2px}
+.puck-field-media.is-dropping .puck-field-media-upload{border-color:#0a84ff;background:rgba(10,132,255,.08);color:#0a3a75}
+/* «Блоки» panel item: left — open settings (click), right — drag (drawer-item.tsx). */
+.puck-drawer-item{display:flex;align-items:stretch;min-height:44px;border:1px solid #dcdce0;border-radius:10px;background:#fff;overflow:hidden}
+.puck-drawer-open{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;padding:0 10px;min-height:56px;border:0;background:transparent;color:#1d1d1f;font:500 14px/1.25 ui-sans-serif,system-ui,sans-serif;text-align:left;cursor:pointer}
+.puck-drawer-open span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.puck-drawer-open small{color:#6e6e73;font-size:11px}
+.puck-drawer-open:hover{background:rgba(10,132,255,.06)}
+.puck-drawer-open:focus-visible{outline:2px solid #0a84ff;outline-offset:-2px}
+.puck-drawer-drag{flex:0 0 40px;display:grid;place-items:center;border-left:1px solid #e5e5ea;background:#f5f5f7;color:#6e6e73;cursor:grab}
+.puck-drawer-drag:hover{background:#ebebef;color:#1d1d1f}
+.puck-drawer-item:active .puck-drawer-drag{cursor:grabbing}
+/* «Секции»: the page's sections as a grid of cells in site order (sections-panel.tsx). */
+.puck-sections{display:grid;gap:12px;padding:12px}
+.puck-sections-hint{margin:0;color:#555558;font-size:12px;line-height:1.45}
+.puck-sections-grid{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.puck-sections-grid.is-nested{margin:6px 0 2px 18px;padding-left:10px;border-left:2px solid #e5e5ea}
+.puck-sections-item{display:grid}
+.puck-sections-cell{position:relative;display:flex;align-items:stretch;min-height:56px;border:1px solid #dcdce0;border-radius:10px;background:#fff;overflow:visible}
+.puck-sections-grid.is-dragging>.puck-sections-item>.puck-sections-cell{background:#fafafa}
+.puck-sections-cell.is-source{opacity:.35;border-style:dashed}
+.puck-sections-cell.drop-before::before,.puck-sections-cell.drop-after::after{content:"";position:absolute;left:-2px;right:-2px;height:3px;border-radius:2px;background:#0a84ff}
+.puck-sections-cell.drop-before::before{top:-5px}
+.puck-sections-cell.drop-after::after{bottom:-5px}
+.puck-sections-open{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;padding:0 10px;border:0;border-radius:10px 0 0 10px;background:transparent;color:#1d1d1f;text-align:left;cursor:pointer}
+.puck-sections-open b{flex:0 0 auto;color:#636366;font:600 11px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+.puck-sections-open span{display:grid;min-width:0}
+.puck-sections-open strong,.puck-sections-open small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.puck-sections-open strong{font-size:13px;font-weight:600}
+.puck-sections-open small{color:#6e6e73;font-size:11px}
+.puck-sections-open:hover{background:rgba(10,132,255,.06)}
+.puck-sections-open.is-selected{background:rgba(10,132,255,.1);box-shadow:inset 3px 0 0 #0a84ff}
+.puck-sections-open:focus-visible{outline:2px solid #0a84ff;outline-offset:-2px}
+.puck-sections-grip{flex:0 0 40px;display:grid;place-items:center;border-left:1px solid #e5e5ea;border-radius:0 10px 10px 0;background:#f5f5f7;color:#6e6e73;cursor:grab}
+.puck-sections-cell:hover .puck-sections-grip{color:#1d1d1f;background:#ebebef}
+.puck-sections-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:1px dashed #b7b7bd;border-radius:10px;background:transparent;color:#3a3a3c;font-size:13px;cursor:pointer}
+.puck-sections-add:hover{border-color:#0a84ff;color:#0a3a75}
+/* ↑/↓ in a «Секции» cell: shown on hover and keyboard focus. */
+.puck-sections-moves{display:none;flex-direction:column;justify-content:center;gap:2px;padding:0 2px}
+.puck-sections-cell:hover .puck-sections-moves,.puck-sections-cell:focus-within .puck-sections-moves{display:flex}
+.puck-sections-moves button{display:grid;place-items:center;width:24px;height:22px;padding:0;border:0;border-radius:5px;background:transparent;color:#3a3a3c;cursor:pointer}
+.puck-sections-moves button:hover:not(:disabled){background:#ebebef}
+.puck-sections-moves button:disabled{opacity:.3;cursor:default}
+.puck-sections-moves button:focus-visible{outline:2px solid #0a84ff}
+/* «Блоки» tiles use the «Секции» cell look; numbers match the page order (drawer-item.tsx). */
+.puck-drawer-item{min-height:56px}
+.puck-drawer-open b{flex:0 0 auto;min-width:16px;color:#636366;font:600 11px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+.puck-drawer-open b.is-new{color:#0a84ff;font-size:14px;text-align:center}
+.puck-drawer-text{display:grid;min-width:0}
+.puck-drawer-text strong,.puck-drawer-text small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.puck-drawer-text strong{font-size:13px;font-weight:600}
+.puck-drawer-text small{color:#6e6e73;font-size:11px}
+/* ---- Free layout: «Свободная секция» (debug list 6; free-layout.ts) ----
+   Each screen is an artboard: x/width in % of the section, y/height in cqw (% of the section width), the section
+   height follows the width (aspect-ratio). Tablet without own boxes = desktop scaled. Phone «auto» = flow. */
+.pk-free{position:relative;container-type:inline-size;aspect-ratio:var(--ar-d,1440 / 480);overflow:hidden;background:var(--pk-bg,transparent)}
+html[data-theme="dark"] .pk-free{background:var(--pk-bg-dark,var(--pk-bg,transparent))}
+.pk-free-slot{position:absolute!important;inset:0;min-height:0!important}
+.pk-el{position:absolute!important;box-sizing:border-box;left:var(--x-d);top:var(--y-d);width:var(--w-d);height:var(--h-d);
+  border-radius:var(--pk-radius,0);border:var(--pk-border,0);box-shadow:var(--pk-shadow,none);opacity:var(--pk-opacity,1);
+  --pk-c:var(--pk-color,var(--ink))}
+html[data-theme="dark"] .pk-el{--pk-c:var(--pk-color-dark,var(--pk-color,var(--ink)))}
+.pk-shape{background:var(--pk-c);height:auto!important;aspect-ratio:1}
+.pk-circle{border-radius:50%!important}
+/* Text grows with the artboard (cqw); the phone has its own size. Long text is not cut: the check warns instead. */
+.pk-text{color:var(--pk-c);font-size:var(--fs-d);line-height:var(--pk-lh,1.4);font-weight:var(--pk-weight,400);text-align:var(--pk-align,left);overflow-wrap:anywhere;white-space:pre-line}
+.pk-text>*{margin:0;font:inherit;color:inherit;letter-spacing:inherit}
+.pk-heading{letter-spacing:-.025em}
+.pk-text[data-font="mono"]{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0}
+.pk-media{overflow:hidden;background:var(--paper)}
+.pk-media img,.pk-media video{display:block;width:100%;height:100%;object-fit:var(--pk-fit,cover)}
+.pk-media-empty{display:grid;place-items:center;height:100%;padding:8px;color:var(--muted);font-size:13px;text-align:center}
+.pk-line{background:var(--pk-c)}
+.pk-icon{color:var(--pk-c);height:auto!important;aspect-ratio:1}
+.pk-icon svg{display:block;width:100%;height:100%}
+.pk-button{display:flex}
+/* A button keeps the site's look; corners, border and shadow of «Вид» go to the button itself. */
+.pk-el.pk-button{border:0;border-radius:0;box-shadow:none}
+.pk-button[style*="--pk-radius"]>.button{border-radius:var(--pk-radius)}
+.pk-button[style*="--pk-border"]>.button{border:var(--pk-border)}
+.pk-button[style*="--pk-shadow"]>.button{box-shadow:var(--pk-shadow)}
+.pk-button>.button{width:100%;height:100%;min-width:0;justify-content:center;box-sizing:border-box;padding-block:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1024px){
+  .pk-free{aspect-ratio:var(--ar-t,var(--ar-d,1440 / 480))}
+  .pk-el{left:var(--x-t,var(--x-d));top:var(--y-t,var(--y-d));width:var(--w-t,var(--w-d));height:var(--h-t,var(--h-d))}
+}
+@media(max-width:760px){
+  /* Manual phone layout: the elements' own phone boxes (frozen from the flow when the editor first moved one). */
+  .pk-free[data-mobile="manual"]{aspect-ratio:var(--ar-m,var(--ar-t,var(--ar-d,1440 / 480)))}
+  .pk-free[data-mobile="manual"] .pk-el{left:var(--x-m,var(--x-t,var(--x-d)));top:var(--y-m,var(--y-t,var(--y-d)));width:var(--w-m,var(--w-t,var(--w-d)));height:var(--h-m,var(--h-t,var(--h-d)))}
+  .pk-free[data-mobile="manual"] .pk-text{font-size:var(--fs-mm)}
+  /* Auto phone layout: a flow in the desktop reading order; the height follows the content. */
+  .pk-free[data-mobile="auto"]{aspect-ratio:auto;height:auto;padding:16px}
+  .pk-free[data-mobile="auto"] .pk-free-slot{position:static!important;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .pk-free[data-mobile="auto"] .pk-el{position:relative!important;left:auto;top:auto;flex:0 0 var(--pm-basis,100%);width:auto;height:var(--pm-h,auto);order:var(--pm-order,0)}
+  .pk-free[data-mobile="auto"] .pk-text{font-size:var(--fs-m)}
+  .pk-free[data-mobile="auto"] .pk-media{aspect-ratio:var(--pm-ar,16 / 9)}
+}
+/* Hidden on a screen: on the site — gone; on the canvas — half transparent, so it can still be chosen. */
+@media(min-width:1025px){.pk-el[data-pk-hide-d]:not([data-pk-editing]){display:none!important}.pk-el[data-pk-hide-d][data-pk-editing]{opacity:.3;outline:1px dashed #8e8e93}}
+@media(min-width:761px) and (max-width:1024px){.pk-el[data-pk-hide-t]:not([data-pk-editing]){display:none!important}.pk-el[data-pk-hide-t][data-pk-editing]{opacity:.3;outline:1px dashed #8e8e93}}
+@media(max-width:760px){.pk-el[data-pk-hide-m]:not([data-pk-editing]){display:none!important}.pk-el[data-pk-hide-m][data-pk-editing]{opacity:.3;outline:1px dashed #8e8e93}}
+/* Appearing (free-section-effects.tsx): the start state only with JavaScript, never for «less motion». */
+.pk-anim{transition:opacity var(--pk-dur,700ms) cubic-bezier(.2,.8,.2,1) var(--pk-delay,0ms),transform var(--pk-dur,700ms) cubic-bezier(.2,.8,.2,1) var(--pk-delay,0ms),filter var(--pk-dur,700ms) cubic-bezier(.2,.8,.2,1) var(--pk-delay,0ms)}
+html.js .pk-anim:not(.is-in){opacity:0}
+html.js .pk-anim[data-pk-anim="slide-up"]:not(.is-in){transform:translateY(40px)}
+html.js .pk-anim[data-pk-anim="slide-down"]:not(.is-in){transform:translateY(-40px)}
+html.js .pk-anim[data-pk-anim="slide-left"]:not(.is-in){transform:translateX(40px)}
+html.js .pk-anim[data-pk-anim="slide-right"]:not(.is-in){transform:translateX(-40px)}
+html.js .pk-anim[data-pk-anim="zoom"]:not(.is-in){transform:scale(.86)}
+html.js .pk-anim[data-pk-anim="blur"]:not(.is-in){filter:blur(12px)}
+@media(prefers-reduced-motion:reduce){
+  .pk-anim{transition:none}
+  html.js .pk-anim:not(.is-in){opacity:var(--pk-opacity,1);transform:none;filter:none}
+}
+/* Editor only: move cursor, resize corner, locked mark, grid and guides while dragging. */
+[data-puck-component].pk-el{cursor:move}
+[data-puck-component].pk-el[data-pk-locked]{cursor:default}
+[data-puck-component].pk-el[data-pk-locked]::after{content:"🔒";position:absolute;top:-10px;right:-10px;font-size:12px;line-height:1}
+[data-puck-component] .pk-resize{pointer-events:auto}
+.pk-resize{position:absolute;right:-6px;bottom:-6px;width:14px;height:14px;border:2px solid #fff;border-radius:3px;background:#0a84ff;cursor:nwse-resize;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+/* The section background is an inline style, so the grid is a layer on top (48 columns, a line every 40 design px). */
+.pk-free.is-dragging::after{content:"";position:absolute;inset:0;z-index:40;pointer-events:none;background-image:linear-gradient(to right,rgba(10,132,255,.16) 1px,transparent 1px),linear-gradient(to bottom,rgba(10,132,255,.1) 1px,transparent 1px);background-size:calc(100% / 48) 100%,100% calc(100cqw / 36)}
+.pk-guide{position:absolute;z-index:50;pointer-events:none;background:#ff2d55}
+.pk-guide-x{top:0;bottom:0;width:1px}
+.pk-guide-y{left:0;right:0;height:1px}
+
+/* ---- Element fields: colour, position, palette, contrast, animation rows (fields.tsx) ---- */
+.puck-field-color,.puck-field-position{display:grid;gap:6px;font-size:14px}
+.puck-field-color>label,.puck-field-position-label{font-weight:600;font-size:14px}
+.puck-field-color>div:not(.puck-field-swatches){display:flex;gap:6px;align-items:center}
+.puck-field-color input:not([type="color"]){flex:1;min-width:0;min-height:36px;padding:0 10px;border:1px solid #cacacd;border-radius:6px;font:inherit;background:#fff;color:#121215}
+.puck-field-color input[type="color"]{width:40px;height:36px;padding:2px;border:1px solid #cacacd;border-radius:6px;background:#fff}
+.puck-field-color small{color:#6e6e73;font-size:12px}
+.puck-field-position p{margin:0;color:#6e6e73;font-size:12px;line-height:1.45}
+.puck-field-position ul{display:grid;gap:4px;margin:0;padding:0;list-style:none;font-size:12px}
+.puck-field-position li{display:grid;grid-template-columns:72px 1fr auto;gap:6px}
+.puck-field-position li small{color:#6e6e73}
+.puck-field-position button{justify-self:start;min-height:32px;padding:0 10px;border:1px solid #cacacd;border-radius:6px;background:#f4f4f7;cursor:pointer;font:inherit;font-size:13px}
+.puck-field-swatches{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.puck-swatch{width:26px;height:26px;padding:0;border:1px solid rgba(0,0,0,.25);border-radius:50%;cursor:pointer}
+.puck-swatch.is-current{outline:2px solid #0a84ff;outline-offset:2px}
+.puck-swatch-same{min-height:26px;padding:0 10px;border:1px solid #cacacd;border-radius:13px;background:#f4f4f7;font:inherit;font-size:12px;cursor:pointer}
+.puck-swatch-same.is-current{border-color:#0a84ff;background:#e7f1ff}
+.puck-contrast{display:block;margin-top:4px;font-size:12px}
+.puck-contrast.is-ok{color:#1d6b33}
+.puck-contrast.is-bad{color:#b0321f;font-weight:600}
+.puck-field-row{display:grid;gap:4px;margin:6px 0;font-size:13px}
+.puck-field-row select,.puck-field-row input{min-height:34px;padding:0 8px;border:1px solid #cacacd;border-radius:6px;background:#fff;color:#121215;font:inherit}
+.puck-field-check{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+fieldset.puck-field-position{margin:0;border:0;padding:0}
+[data-pk-group]{outline:2px dashed #0a84ff!important;outline-offset:3px}
+
+/* ---- Cards of a block's list on the canvas: «← ⠿ →» (card-tools.tsx, card-reorder.ts; debug list 33) ---- */
+[data-pk-card]{position:relative}
+.pk-card{display:grid;min-width:0}
+.pk-card-tools{position:absolute;top:6px;right:6px;z-index:6;display:flex;gap:2px;padding:2px;border-radius:8px;background:rgba(18,18,21,.86);opacity:0;transition:opacity .15s}
+/* Puck lets clicks reach a block only once it is selected: the tools show on the cards of the selected block. */
+[data-pk-selected] .pk-card-tools,[data-pk-card]:focus-within>.pk-card-tools{opacity:1}
+/* Puck turns the pointer off inside every block ([data-puck-component] *): the tools of the selected block get it back. */
+[data-pk-selected] .pk-card-tools,[data-pk-selected] .pk-card-tools *{pointer-events:auto}
+.pk-card-tools button,.pk-card-grip{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;color:#fff;font:600 15px/1 system-ui,sans-serif;cursor:pointer}
+.pk-card-grip{cursor:grab;touch-action:none}
+.pk-card-tools button:hover:not(:disabled),.pk-card-tools button:focus-visible{background:rgba(255,255,255,.18);outline:none}
+.pk-card-tools button:disabled{opacity:.3;cursor:default}
+[data-pk-card].is-moving{opacity:.45}
+[data-pk-card].is-target{outline:2px solid #0a84ff;outline-offset:2px}
+
+/* ---- Page picker and «Новая страница» (page-picker.tsx; debug list 10) ---- */
+.puck-page-picker select{max-width:280px;min-height:30px;padding:0 28px 0 10px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:#1c1c1f;color:#f5f5f7;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer}
+.puck-page-picker select:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
+.puck-visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.puck-new-page form{display:grid;gap:8px}
+.puck-new-page label{font-weight:600;font-size:14px}
+.puck-new-page input{min-height:38px;padding:0 10px;border:1px solid #cacacd;border-radius:6px;font:inherit;background:#fff;color:#121215}
+.puck-new-page-address{display:flex;align-items:center;gap:4px}
+.puck-new-page-address input{flex:1;min-width:0;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+.puck-new-page small{color:#6e6e73;font-size:12px}
+.puck-new-page small.is-bad{color:#b0321f;font-weight:600}

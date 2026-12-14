@@ -6,7 +6,7 @@ import * as THREE from "three";
 
 type TerrainSource = "dem" | "synthetic";
 export type TerrainViewMode = "surface" | "cloud" | "hybrid";
-type TerrainSceneProps = {
+export type TerrainSceneProps = {
   variant?: "terrain" | "index";
   layers?: { points?: boolean; grid?: boolean; scan?: boolean };
   focusIndex?: number;
@@ -410,6 +410,10 @@ export function GeoScanScene({
     if (!host) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Phones and weak computers: no antialiasing, one pixel per CSS pixel and 30 frames a second — the scene stays
+    // smooth while the main thread is left free for the page.
+    const lowPower = window.matchMedia("(pointer: coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4;
+    const frameInterval = lowPower ? 1000 / 30 : 0;
     const resolution = Math.max(
       88,
       Math.min(164, Math.floor(Math.min(host.clientWidth || 420, host.clientHeight || 420) / 3.7))
@@ -431,12 +435,12 @@ export function GeoScanScene({
 
     const renderer = new THREE.WebGLRenderer({
       canvas: document.createElement("canvas"),
-      antialias: true,
+      antialias: !lowPower,
       alpha: true,
       powerPreference: "high-performance",
     });
     renderer.domElement.setAttribute("aria-hidden", "true");
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -943,10 +947,14 @@ export function GeoScanScene({
       renderer.render(scene, camera);
     };
 
-    const animate = () => {
+    let lastFrame = 0;
+    const animate = (now: number) => {
       raf = 0;
       if (!onScreen || !pageVisible || reducedMotion || !runningRef.current) return;
-      renderScene(clock.getElapsedTime());
+      if (now - lastFrame >= frameInterval - 1) {
+        lastFrame = now;
+        renderScene(clock.getElapsedTime());
+      }
       raf = window.requestAnimationFrame(animate);
     };
 

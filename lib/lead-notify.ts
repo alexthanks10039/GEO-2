@@ -11,6 +11,17 @@ import {
 
 export type LeadTelegramStatus = { ok: boolean; configured: boolean; queued: boolean; delivered: boolean };
 
+export const LEAD_NOT_SAVED_MESSAGE = "Не удалось сохранить заявку. Пожалуйста, позвоните нам по телефону, указанному на сайте.";
+
+/**
+ * True when a production lead reached neither durable storage nor the operator:
+ * without DATABASE_URL it lives only in this instance's memory, and if Telegram did not
+ * deliver it either, nobody will ever see it. The route must then fail instead of saying ok.
+ */
+export function leadWouldBeLost(telegram: LeadTelegramStatus): boolean {
+  return process.env.NODE_ENV === "production" && !isDatabaseConfigured() && !telegram.delivered;
+}
+
 /**
  * Delivers a new lead to the owner's Telegram. With a database the lead goes through the
  * outbox first (so a Telegram outage is retried by the cron); without one it is sent directly.

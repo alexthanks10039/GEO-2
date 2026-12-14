@@ -29,7 +29,10 @@
 | Ссылки | `components/studio/puck/links.ts` | `INTERNAL_ROUTES`, `linkProblem`, `safeHref`, `isExternal` — без React |
 | Проверка перед публикацией | `components/studio/puck/publish-checks.ts` | `checkPuckPage(data)` → `PublishIssue[]` |
 | Русский интерфейс | `components/studio/puck/dictionary.ts` | `puckDictionaryRu` (ключи `defaultDictionary` Puck 0.23) |
-| Стили редактора | `components/studio/puck/puck.css` | подключён в `app/layout.tsx`; полноэкранный режим через `body:has(.puck-studio-page)` |
+| Стили блоков | `components/studio/puck/puck.css` | только то, что видят посетители (раскладка, свободная секция, появление); подключён в `app/layout.tsx` |
+| Стили редактора | `components/studio/puck/puck-editor.css` | панели, поля, инструменты холста; подключён только в `app/studio/layout.tsx`; полноэкранный режим через `body:has(.puck-studio-page)` |
+| Поля редактора для конфига | `components/studio/puck/fields-lazy.tsx` | `fields.tsx` через `next/dynamic`: код полей (и пакет редактора) грузится только в Studio |
+| Рендер страниц сайта | `app/page.tsx`, `components/puck-site-page.tsx` | `Render` из `@puckeditor/core/rsc` — на сервере, без кода редактора у посетителя |
 | Маршрут редактора | `app/studio/page.tsx` | `/studio?engine=puck[&page=<slug>[&title=…]]` → `PuckStudio`; без `engine` → нативный workspace |
 | Предпросмотр вне редактора | `app/studio/preview/page.tsx` | `/studio/preview?mode=draft` / `?mode=published` |
 | Публичный рендер | `app/page.tsx` | `<Render config data metadata>`; без опубликованной Puck-страницы — `initialPuckData` (раскладка по умолчанию) |
@@ -137,7 +140,7 @@
 - **Начальные данные** `initialPuckData` — единственное описание главной по умолчанию: его же рендерит `app/page.tsx`, пока страница не опубликована, и с него стартует редактор.
 - **Холст в iframe** (`iframe={{ syncHostStyles: true }}`): стили сайта копируются в iframe, блоки выглядят как на сайте.
   Поэтому `next.config.ts` разрешает фреймы только `'self'` (`X-Frame-Options: SAMEORIGIN`, `frame-ancestors 'self'`).
-- **Полноэкранный режим**: `puck.css` скрывает публичные шапку/футер и прокрутку `body`, пока на странице есть
+- **Полноэкранный режим**: `puck-editor.css` скрывает публичные шапку/футер и прокрутку `body`, пока на странице есть
   `.puck-studio-page`. Edit Mode внутри `/studio` не грузится.
 
 ## 4. Формат данных

@@ -1,5 +1,7 @@
 "use client";
 
+// Its styles: the inspector also opens on the public site (Edit Mode), where Studio's CSS is not loaded.
+import "@/components/studio/studio.css";
 import Link from "next/link";
 import {
   Check,

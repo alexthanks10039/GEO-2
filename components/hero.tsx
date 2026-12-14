@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { ArrowRight, ArrowDownRight, Crosshair, ScanLine } from "lucide-react";
-import { GeoScanScene, type TerrainViewMode } from "@/components/geo-scan-scene";
+import type { TerrainViewMode } from "@/components/geo-scan-scene";
+import { LazyGeoScanScene } from "@/components/geo-scan-scene-lazy";
 import { HERO_META_DEFAULT, type HeroMetaItem, type HeroVisual } from "@/components/hero-settings";
 
 export type HeroProps = {
@@ -87,7 +88,7 @@ export function Hero({
       {visual === "none" ? null : (
       <div className="hero-visual">
         <div className="geo-scene-frame">
-          <GeoScanScene onSourceChange={onTerrainSourceChange} onViewModeChange={setViewMode} initialMode={sceneMode} />
+          <LazyGeoScanScene onSourceChange={onTerrainSourceChange} onViewModeChange={setViewMode} initialMode={sceneMode} />
           <div className="geo-vignette" />
           <div className="geo-crosshair"><span /><span /></div>
 

@@ -1,6 +1,7 @@
 import { getVisibleBySlug, getVisibleContent } from "@/lib/content-source";
 import { toCase, toService } from "@/lib/content-model";
-import { Render, type Data } from "@puckeditor/core";
+import type { Data } from "@puckeditor/core";
+import { Render } from "@puckeditor/core/rsc";
 import puckConfig, { DEFAULT_PAGE_DESCRIPTION, DEFAULT_PAGE_TITLE, initialPuckData, type PuckSiteComponents, type PuckSiteMetadata, type PuckSiteRootProps } from "@/components/studio/puck/config";
 import { JsonLd } from "@/components/json-ld";
 import { organizationJsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";

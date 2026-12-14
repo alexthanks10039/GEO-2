@@ -1,4 +1,5 @@
-import { Render, type Data } from "@puckeditor/core";
+import type { Data } from "@puckeditor/core";
+import { Render } from "@puckeditor/core/rsc";
 import type { Metadata } from "next";
 import puckConfig, { DEFAULT_PAGE_DESCRIPTION, DEFAULT_PAGE_TITLE, type PuckSiteComponents, type PuckSiteMetadata, type PuckSiteRootProps } from "@/components/studio/puck/config";
 import { getVisibleBySlug, getVisibleContent } from "@/lib/content-source";

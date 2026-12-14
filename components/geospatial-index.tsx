@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Crosshair, Database, Grid3X3, Layers3, Search, ScanLine, X } from "lucide-react";
 import { useCallback, useMemo, useState, type ReactNode } from "react";
-import { GeoScanScene } from "@/components/geo-scan-scene";
+import { LazyGeoScanScene } from "@/components/geo-scan-scene-lazy";
 import { LazyMount } from "@/components/lazy-mount";
 import { defaultGeoRecords, type GeoRecord } from "@/lib/geo-records";
 import { CardTools } from "@/components/studio/puck/card-tools";
@@ -186,7 +186,7 @@ export function GeospatialIndex({
       </div>
 
       <div className="geo-index-visual">
-        <LazyMount><GeoScanScene variant="index" layers={layers} focusIndex={Math.max(0, records.indexOf(selected))} onSourceChange={onTerrainSourceChange} /></LazyMount>
+        <LazyMount><LazyGeoScanScene variant="index" layers={layers} focusIndex={Math.max(0, records.indexOf(selected))} onSourceChange={onTerrainSourceChange} /></LazyMount>
         <div className="photo-hud photo-hud-top">
           <span><i /> TIAN SHAN / RELIEF MODEL</span>
           <b>{sourceLabel}</b>

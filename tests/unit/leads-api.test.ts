@@ -71,6 +71,22 @@ describe("POST /api/leads", () => {
     expect(typeof body.requestId).toBe("string");
   });
 
+  it("refuses a production lead it can neither store nor deliver (no DB, no Telegram)", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("DATABASE_URL", "");
+    vi.stubEnv("TG_KEY", "");
+    vi.stubEnv("OWNER_ID", "");
+    try {
+      const response = await POST(leadRequest(valid));
+      const body = await response.json();
+      expect(response.status).toBe(503);
+      expect(body).toMatchObject({ ok: false, code: "LEAD_STORAGE_UNAVAILABLE" });
+      expect(typeof body.requestId).toBe("string");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("rejects malformed JSON and oversized bodies", async () => {
     expect((await POST(leadRequest("{not json"))).status).toBe(400);
     const big = leadRequest(valid, { "content-length": String(70 * 1024) });

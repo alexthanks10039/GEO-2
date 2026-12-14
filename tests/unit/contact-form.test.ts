@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/contact/route";
-import { validateContactForm } from "@/lib/contact-form";
+import { collectContactErrors, validateContactForm } from "@/lib/contact-form";
 import { getLeadById, listLeads } from "@/lib/telegram-leads";
 import { buildLeadMessage } from "@/lib/telegram";
 
@@ -117,5 +117,24 @@ describe("lead card", () => {
     const card = buildLeadMessage({ id: "GEO-261118-AAAAAA", kind: "contact", name: "Иван", phone: "+77010000000", type: "Обратная связь", message: "Вынос границ", status: "new", createdAt: "2026-11-18T10:00:00.000Z" });
     expect(card).not.toContain("🛰");
     expect(card).toContain("Вынос границ");
+  });
+});
+
+describe("collectContactErrors (WCAG 3.3.1: every problem at once)", () => {
+  it("reports all four fields of an empty form, in form order", () => {
+    expect(collectContactErrors({}).map((error) => error.field)).toEqual(["name", "phone", "task", "consent"]);
+  });
+
+  it("reports only the fields that are wrong", () => {
+    const errors = collectContactErrors({ ...valid, phone: "123", consent: false });
+    expect(errors.map((error) => error.field)).toEqual(["phone", "consent"]);
+    expect(errors[0].message).toMatch(/Проверьте номер/);
+  });
+
+  it("is empty for a valid form and gives the same messages as the server check", () => {
+    expect(collectContactErrors(valid)).toEqual([]);
+    const server = validateContactForm({ ...valid, name: "" });
+    expect(server.ok).toBe(false);
+    expect(collectContactErrors({ ...valid, name: "" })).toEqual([{ field: "name", message: server.ok ? "" : server.message }]);
   });
 });

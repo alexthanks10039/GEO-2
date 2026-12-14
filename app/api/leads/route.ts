@@ -6,7 +6,7 @@ import { checkRateLimit } from "@/lib/rate-limit";
 import { clientKey } from "@/lib/request";
 import { calculateEstimate } from "@/lib/calculator";
 import { getPublishedCalculatorConfig } from "@/lib/calculator-settings";
-import { notifyNewLead } from "@/lib/lead-notify";
+import { LEAD_NOT_SAVED_MESSAGE, leadWouldBeLost, notifyNewLead } from "@/lib/lead-notify";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -102,6 +102,10 @@ export async function POST(request: Request) {
 
     const telegram = await notifyNewLead(lead, requestId);
 
+    if (leadWouldBeLost(telegram)) {
+      console.error("[lead.lost] no DATABASE_URL and Telegram did not deliver; refusing the lead", { requestId, leadId: lead.id });
+      return fail(503, "LEAD_STORAGE_UNAVAILABLE", LEAD_NOT_SAVED_MESSAGE, requestId);
+    }
     if (!isDatabaseConfigured() && process.env.NODE_ENV === "production") {
       console.error("[lead.not_persisted] DATABASE_URL is not configured; lead kept only in memory", { requestId, leadId: lead.id });
     }

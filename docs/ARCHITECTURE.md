@@ -66,15 +66,18 @@ httpOnly, SameSite=Lax, Secure в production, TTL 12 ч. Смена пароля
   Three.js-сцена (`geo-scan-scene.tsx`, рельеф из открытых тайлов с процедурным fallback; нижняя сцена монтируется лениво через `components/lazy-mount.tsx`; колесо прокручивает страницу, масштаб — Ctrl/⌘ + колесо), Studio.
 - Анимации появления — CSS + IntersectionObserver (`components/scroll-reveal.tsx`, правила «Reveal» в `components/theme.css`): HTML всегда видим, скрытие для анимации только при `html.js` и без `prefers-reduced-motion`.
 - Темы: `data-theme` на `<html>`, инлайн-скрипт до гидрации, токены в `components/theme.css`.
-- CSS: `app/globals.css` → `product-polish.css` → `components/ui-polish.css` → `theme.css` → `design-sprint.css` (+ studio). Порядок важен.
+- CSS: `app/globals.css` → `product-polish.css` → `components/ui-polish.css` → `theme.css` → `design-sprint.css` → стили блоков Puck (`puck/puck.css`) → `studio-frame-overlays.css` → `services-archive.css`. Порядок важен. Стили Studio (`studio.css`, `studio-workspace.css`, `content-studio.css`, `puck/puck-editor.css`, `studio-auth.css`) подключает только `app/studio/layout.tsx`; инспектор Edit Mode (`dev-mode.tsx`) приносит `studio.css` сам.
+- Скорость (2026-12-15): посетитель не получает код редактора — страницы Puck рисуются через `@puckeditor/core/rsc`, поля редактора идут через `fields-lazy.tsx`. Three.js грузится отдельным файлом только там, где есть сцена: рельеф — `geo-scan-scene-lazy.tsx` (после загрузки страницы, в простое браузера), город 404 — `almaty-city/start.ts` (только когда 404 показана). Чтение контента кэшируется в пределах запроса (`lib/content-source.ts`, React `cache`). Защитный тест — `tests/unit/public-bundle.test.ts`.
 
 ## 3D-сцены
 Три сцены на Three.js. WebGL работает только в браузере (сцены создаются в эффектах клиентских компонентов),
 освобождают ресурсы при уходе со страницы, учитывают
 `prefers-reduced-motion` и не перехватывают прокрутку.
 - **Рельеф главной** — `components/geo-scan-scene.tsx` (Hero и Geospatial Index): открытые тайлы высот,
-  процедурный запасной вариант.
-- **Город Алматы на странице 404** — `components/almaty-city-scene.tsx` + `components/almaty-city/`. Модель
+  процедурный запасной вариант. Подключается через `components/geo-scan-scene-lazy.tsx`: код и сборка — после
+  загрузки страницы; на телефонах и слабых компьютерах без сглаживания, 1 px на CSS-пиксель, 30 кадров/с.
+- **Город Алматы на странице 404** — `components/almaty-city-scene.tsx` (разметка, без Three.js) +
+  `components/almaty-city/start.ts` (сцена, грузится только на 404) + `components/almaty-city/`. Модель
   собирается заранее из OpenStreetMap и рельефа (`npm run model:almaty`) в `public/models/almaty-city.bin.gz`.
   Подробно: `docs/3d/almaty-model.md`.
 - **Чертежи AutoCAD** — `components/cad-scene/` + `components/cad-scene-view.tsx`. DWG/DXF собираются в формат

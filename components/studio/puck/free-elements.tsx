@@ -29,7 +29,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import {
   AnimationFieldInput,
   ColorFieldInput,
@@ -37,7 +37,7 @@ import {
   MediaFieldInput,
   PositionFieldInput,
   ScreenFlagsFieldInput,
-} from "@/components/studio/puck/fields";
+} from "@/components/studio/puck/fields-lazy";
 import {
   FREE_ELEMENT_KIND,
   NO_ANIMATION,
@@ -170,11 +170,11 @@ const colourVars = ({ color, colorDark }: Colours, fallback: string): Record<str
 // ---------- fields every element shares ----------
 
 const colourFields = (label: string, contrast = false) => ({
-  color: { type: "custom" as const, label, render: (field: Parameters<typeof ColorFieldInput>[0]) => <ColorFieldInput {...field} contrast={contrast} /> },
+  color: { type: "custom" as const, label, render: (field: ComponentProps<typeof ColorFieldInput>) => <ColorFieldInput {...field} contrast={contrast} /> },
   colorDark: {
     type: "custom" as const,
     label: `${label} в тёмной теме`,
-    render: (field: Parameters<typeof ColorFieldInput>[0]) => <ColorFieldInput {...field} theme="dark" optional contrast={contrast} />,
+    render: (field: ComponentProps<typeof ColorFieldInput>) => <ColorFieldInput {...field} theme="dark" optional contrast={contrast} />,
   },
 });
 
@@ -185,7 +185,7 @@ const commonFields = {
     objectFields: {
       radius: { type: "number" as const, label: "Скругление углов, px", min: 0, max: 999 },
       borderWidth: { type: "number" as const, label: "Рамка, px (0 — нет)", min: 0, max: 40 },
-      borderColor: { type: "custom" as const, label: "Цвет рамки", render: (field: Parameters<typeof ColorFieldInput>[0]) => <ColorFieldInput {...field} /> },
+      borderColor: { type: "custom" as const, label: "Цвет рамки", render: (field: ComponentProps<typeof ColorFieldInput>) => <ColorFieldInput {...field} /> },
       shadow: {
         type: "radio" as const,
         label: "Тень",
@@ -194,9 +194,9 @@ const commonFields = {
       opacity: { type: "number" as const, label: "Непрозрачность, %", min: 0, max: 100 },
     },
   },
-  animation: { type: "custom" as const, label: "Анимация появления", render: (field: Parameters<typeof AnimationFieldInput>[0]) => <AnimationFieldInput {...field} /> },
-  hidden: { type: "custom" as const, label: "Скрыть на экране", render: (field: Parameters<typeof ScreenFlagsFieldInput>[0]) => <ScreenFlagsFieldInput {...field} /> },
-  position: { type: "custom" as const, label: "Положение", render: (field: Parameters<typeof PositionFieldInput>[0]) => <PositionFieldInput {...field} /> },
+  animation: { type: "custom" as const, label: "Анимация появления", render: (field: ComponentProps<typeof AnimationFieldInput>) => <AnimationFieldInput {...field} /> },
+  hidden: { type: "custom" as const, label: "Скрыть на экране", render: (field: ComponentProps<typeof ScreenFlagsFieldInput>) => <ScreenFlagsFieldInput {...field} /> },
+  position: { type: "custom" as const, label: "Положение", render: (field: ComponentProps<typeof PositionFieldInput>) => <PositionFieldInput {...field} /> },
   locked: {
     type: "radio" as const,
     label: "Закрепить (не двигать мышью и стрелками)",

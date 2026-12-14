@@ -1,6 +1,7 @@
 import type { Config, Data, Fields, Slot } from "@puckeditor/core";
 import Image from "next/image";
 import Link from "next/link";
+import type { ComponentProps } from "react";
 import { ArrowRight, Boxes, Crosshair, Database, Ruler, ScanLine } from "lucide-react";
 import { Hero } from "@/components/hero";
 import { HERO_META_DEFAULT, type HeroMetaItem, type HeroVisual } from "@/components/hero-settings";
@@ -9,7 +10,7 @@ import { GeospatialIndex } from "@/components/geospatial-index";
 import { defaultGeoRecords, type GeoRecord } from "@/lib/geo-records";
 import { ServiceCard } from "@/components/service-card";
 import { cases as seedCases, services as seedServices, technologies as seedTechnologies, type Case, type Service } from "@/lib/data";
-import { ColorFieldInput, LinkFieldInput, MediaFieldInput, MobileModeFieldInput } from "@/components/studio/puck/fields";
+import { ColorFieldInput, LinkFieldInput, MediaFieldInput, MobileModeFieldInput } from "@/components/studio/puck/fields-lazy";
 import { freeElements, type FreeElementProps } from "@/components/studio/puck/free-elements";
 import { FREE_ELEMENT_TYPES, colorCss, sectionStyle, type MobileMode } from "@/components/studio/puck/free-layout";
 import { FreeSectionEffects } from "@/components/studio/puck/free-section-effects";
@@ -172,7 +173,7 @@ export const DEFAULT_PAGE_DESCRIPTION = "Геодезия, 3D и простра�
 const linkField = (label: string) => ({
   type: "custom" as const,
   label,
-  render: (props: Parameters<typeof LinkFieldInput>[0]) => <LinkFieldInput {...props} />,
+  render: (props: ComponentProps<typeof LinkFieldInput>) => <LinkFieldInput {...props} />,
 });
 
 function catalog(metadata: PuckSiteMetadata | undefined) {

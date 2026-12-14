@@ -1,4 +1,5 @@
 import "server-only";
+import { secretsEqual } from "@/lib/request";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
@@ -108,7 +109,8 @@ export async function loginAdmin(candidate: string): Promise<boolean> {
   try {
     const configured = password();
     if (!configured) return false;
-    return safeEqual(candidate, configured);
+    // Hashed before the constant-time compare: a wrong length takes as long as a wrong letter (R3).
+    return secretsEqual(candidate, configured);
   } catch {
     return false;
   }

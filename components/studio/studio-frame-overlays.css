@@ -1,0 +1,21 @@
+/*
+ * Studio workspace overlays that live inside its preview frame: the resize handles and the alignment guides
+ * (studio-workspace.tsx). The frame shows the real page of the site, which loads only the public styles, so these few
+ * rules stay in the root layout while the rest of the Studio CSS is loaded by app/studio/layout.tsx.
+ */
+.studio-v2-resize-ui{position:fixed;z-index:2147483640;box-sizing:border-box;border:1px solid rgba(122,176,255,.9);outline:1px solid rgba(122,176,255,.12);pointer-events:none}
+.studio-v2-resize-ui span{position:absolute;display:block;pointer-events:auto;background:#7ab0ff;border:1px solid #121215;box-shadow:0 0 0 2px rgba(122,176,255,.12);border-radius:2px}
+.studio-v2-resize-ui [data-resize="right"]{top:50%;right:-5px;width:9px;height:28px;transform:translateY(-50%);cursor:ew-resize}
+.studio-v2-resize-ui [data-resize="bottom"]{left:50%;bottom:-5px;width:28px;height:9px;transform:translateX(-50%);cursor:ns-resize}
+.studio-v2-resize-ui [data-resize="corner"]{right:-6px;bottom:-6px;width:12px;height:12px;cursor:nwse-resize;border-radius:50%}
+.studio-v2-resize-ui:after{content:"DRAG TO RESIZE";position:absolute;right:6px;top:-22px;padding:4px 5px;border:1px solid rgba(122,176,255,.2);border-radius:5px;background:#141417;color:#7ab0ff;font:800 6px "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;white-space:nowrap;pointer-events:none;opacity:.9}
+@media(max-width:700px){
+  .studio-v2-resize-ui:after{display:none}
+  .studio-v2-resize-ui [data-resize="right"]{right:-6px;width:11px}
+  .studio-v2-resize-ui [data-resize="bottom"]{bottom:-6px;height:11px}
+  .studio-v2-resize-ui [data-resize="corner"]{right:-8px;bottom:-8px;width:16px;height:16px}
+}
+#malaya-studio-guides{position:fixed;inset:0;z-index:2147483638;pointer-events:none}
+#malaya-studio-guides span{position:absolute;display:block;opacity:0;pointer-events:none;transition:opacity .08s ease}
+#malaya-studio-guides [data-guide="vertical"]{top:0;bottom:0;width:1px;background:#7ab0ff;box-shadow:0 0 10px rgba(122,176,255,.35)}
+#malaya-studio-guides [data-guide="horizontal"]{left:0;right:0;height:1px;background:#7ab0ff;box-shadow:0 0 10px rgba(122,176,255,.35)}

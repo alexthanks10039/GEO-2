@@ -36,6 +36,9 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: securityHeaders },
       // The address carries the revision of the file (lib/almaty-model/revision.ts).
       { source: "/models/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // Site fonts (app/fonts.css): without this every page load asked the server again for each font (max-age=0).
+      // A font is replaced under a new file name, never in place.
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/studio/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
     ];

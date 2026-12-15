@@ -100,6 +100,8 @@ test.describe("interactive widgets", () => {
   test("3D view modes switch and report state", async ({ page }) => {
     await page.goto("/");
     const modes = page.locator(".hero .geo-scene-modes button");
+    // The scene loads after the page, in the browser's idle time (components/geo-scan-scene-lazy.tsx).
+    await expect(modes.first()).toBeVisible({ timeout: 20_000 });
     const count = await modes.count();
     expect(count).toBeGreaterThan(1);
     await modes.nth(0).click();

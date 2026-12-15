@@ -74,6 +74,16 @@ test("robots.txt closes a test server and sitemap.xml lists the public pages", a
   expect(xml).not.toContain("1970-01-01");
 });
 
+test("an unknown address keeps the 404 title after the page has loaded", async ({ page }) => {
+  const response = await page.goto("/net-takoi-stranicy");
+  expect(response?.status()).toBe(404);
+  await page.waitForLoadState("load");
+  await expect(page).toHaveTitle(/Страница не найдена/);
+  // The client used to put the site's own title back once the page had loaded.
+  await page.waitForTimeout(1500);
+  await expect(page).toHaveTitle(/Страница не найдена/);
+});
+
 test("the social card is served", async ({ request }) => {
   const response = await request.get("/og.png");
   expect(response.ok()).toBe(true);

@@ -20,7 +20,9 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await load(params);
-  if (!page?.data) return {};
+  // No such page: the 404 with its own title. An empty object here left the site's title, and after loading the
+  // browser tab of a 404 read «Малая геодезия» instead of «Страница не найдена».
+  if (!page?.data) notFound();
   return puckPageMetadata(page.data, "/" + page.slug);
 }
 

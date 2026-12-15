@@ -1,6 +1,8 @@
 
 "use client";
 
+// Its styles go only to /services (they used to be in the root layout, on every page).
+import "@/components/services-archive.css";
 import {useMemo,useState} from"react";
 import Link from"next/link";
 import {ArrowRight,ArrowUpRight,Building2,Box,Mountain,Plane,Scan,ScanLine} from"lucide-react";
